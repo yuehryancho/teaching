@@ -8,7 +8,7 @@ Course pages for Yueh (Ryan) Cho's classes at National Taiwan University, served
 index.html          course list
 assets/site.css     shared styles (tokens copied from the lab site)
 assets/week.js      highlights the next class in each schedule
-assets/course-tree-en.webp  course tree image on the course list
+assets/course-tree-en*.webp course tree image on the course list (light and dark)
 tools/course-tree/  generator and final PNGs of the course tree (zh, en)
 biot7035/           Plant Physiology and Stress Responses
 bfn5013/            Introduction of Protein Homeostasis

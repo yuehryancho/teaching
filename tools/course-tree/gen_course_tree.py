@@ -9,7 +9,7 @@ W, H = 1080, 1350
 GREEN, ORANGE, PURPLE, GRAY = "#2E9E5B", "#E57B32", "#7C5CC4", "#8A9096"
 INK = "#1F2326"  # 內文用近黑
 FONTSET = os.environ.get("FONTSET", "round")   # noto / round / book
-PALETTE = os.environ.get("PALETTE", "swap")    # swap：淺紫上半部＋白土（定案）；tint：白底＋淺紫土；flat：純四色不分深淺
+PALETTE = os.environ.get("PALETTE", "swap")    # swap：淺紫上半部＋白土（定案）；dark：深紫上半部＋深灰土（網站深色模式）；tint：白底＋淺紫土；flat：純四色不分深淺
 SUFFIX = os.environ.get("SUFFIX", "")
 FONTS = {
     "noto":  dict(zh="Noto Sans TC", en="Nunito Sans", files=["noto-sans-tc/500.css", "noto-sans-tc/700.css", "noto-sans-tc/900.css",
@@ -28,7 +28,13 @@ P = {
 P["tint"]["ORANGE_TXT"] = "#A84A14"
 P["flat"]["ORANGE_TXT"] = ORANGE
 P["swap"] = dict(P["tint"], BG="#E2D9F2", SOIL="#FFFFFF", SEP="#D9DADC")
+# 深色版：版面同 swap；葉、樹皮、文字提亮，綠與紫改用淺色調，讓小字在深底上對比 ≥ 4.5:1
+P["dark"] = dict(BG="#231C35", SOIL="#16181B", LEAF="#2A8550", BARK="#767C83", BARKLINE="#8E949A", BUD="#3A3F45",
+                 PILL="#5E656B", MUTED="#A9AEB4", UNI="#C3C7CC", LOW="#EEF0F2", LOWMUTED="#A9AEB4", SEP="#3A3F45",
+                 ORANGE_TXT=ORANGE, INK="#F2EFF8", C={GREEN: "#4CC07E", PURPLE: "#A891E8"})
 P = P[PALETTE]
+P.setdefault("INK", INK)
+C = {GREEN: GREEN, ORANGE: ORANGE, PURPLE: PURPLE, **P.get("C", {})}  # 線條、節點、標籤小字用色
 BG, MUTED, BARK = P["BG"], P["MUTED"], P["BARK"]
 
 # 樹冠：多個圓的聯集（cx, cy, r）
@@ -222,8 +228,8 @@ def tree_svg():
             o.append(f'<circle cx="{x}" cy="{y}" r="21" fill="{P['BUD']}" stroke="{GRAY}" stroke-width="5"/>')
             o.append(f'<g transform="translate({x},{y})">{icon("lock", 21, GRAY)}</g>')
         else:
-            o.append(f'<circle cx="{x}" cy="{y}" r="21" fill="#fff" stroke="{col}" stroke-width="8"/>')
-            o.append(f'<circle cx="{x}" cy="{y}" r="7" fill="{col}"/>')
+            o.append(f'<circle cx="{x}" cy="{y}" r="21" fill="#fff" stroke="{C[col]}" stroke-width="8"/>')
+            o.append(f'<circle cx="{x}" cy="{y}" r="7" fill="{C[col]}"/>')
     ex, ey = BASE[0], BASE[1] - 6
     o.append(f'<circle cx="{ex}" cy="{ey}" r="30" fill="{ORANGE}" stroke="#fff" stroke-width="6"/>')
     o.append(f'<g transform="translate({ex},{ey})">{icon("flag", 30, "#fff")}</g>')
@@ -315,7 +321,7 @@ def html(key):
     css = f"""
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{BG}}}
-body{{position:relative;font-family:{sans};color:{INK}}}
+body{{position:relative;font-family:{sans};color:{P['INK']}}}
 .art{{position:absolute;left:0;top:0}}
 .pill{{position:absolute;left:72px;top:58px;height:56px;padding:0 30px;border-radius:28px;background:{P['PILL']};color:#fff;
   font-family:'{ENF}',sans-serif;font-weight:900;font-size:27px;letter-spacing:5px;display:flex;align-items:center}}
@@ -358,14 +364,14 @@ body{{position:relative;font-family:{sans};color:{INK}}}
         col = nodes[k][1]
         nm, tg = nm.replace("\n", "<br>"), tg.replace("\n", "<br>")
         new_html = f'<span class="new">{t["new"]}</span>' if new else ''
-        tcol = P["ORANGE_TXT"] if col == ORANGE else col
+        tcol = P["ORANGE_TXT"] if col == ORANGE else C[col]
         inner = f'<div class="nm">{nm}</div><div class="tg" style="color:{tcol}">{tg}{new_html}</div>'
         pos = f"right:{W - ax}px" if align == "right" else f"left:{ax}px"
         o.append(f'<div class="lb {align}" data-k="{k}" style="{pos};top:{top}px">{inner}</div>')
     o.append(f'<div class="dest"><div class="nm">{t["dest"]}</div><div class="tg">{t["dest_sub"]}</div></div>')
     o.append(f'<div class="locked"><i></i>{t["locked"]}</div>')
     o.append(f'<div class="tag">{t["tag"]}</div><div class="tag2">{t["tag_en"]}</div>')
-    cols = "".join(f'<div class="col"><div class="h"><b style="background:{c}"></b>{h}</div><div class="d">{d}</div></div>' for h, d, c in t["cols"])
+    cols = "".join(f'<div class="col"><div class="h"><b style="background:{C[c]}"></b>{h}</div><div class="d">{d}</div></div>' for h, d, c in t["cols"])
     o.append(f'<div class="cols">{cols}</div>')
     o.append('<div class="foot"><span class="a">Yueh Cho Lab · yuehcho@ntu.edu.tw</span><span class="b">yuehryancho.github.io/teaching</span></div>')
     # 引線端點：標籤課名那一行的垂直中點，水平落在標籤外側 10px
@@ -376,7 +382,7 @@ body{{position:relative;font-family:{sans};color:{INK}}}
         (nx, ny), col = nodes[k]
         x1 = ax + 12 if align == "right" else ax - 12
         y1 = top + (19 if zh else 17)
-        leaders.append([k, x1, y1, nx, ny, col])
+        leaders.append([k, x1, y1, nx, ny, C[col]])
     # 主枝取樣點與半寬，讓葉子在枝條附近留縫
     limbpts = []
     for pts, w0, w1 in LIMBS[1:]:
