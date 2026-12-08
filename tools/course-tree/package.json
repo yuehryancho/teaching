@@ -1,0 +1,10 @@
+{
+  "name": "course-tree",
+  "private": true,
+  "description": "Fonts and icons for the course tree image (all OFL-1.1 or ISC)",
+  "dependencies": {
+    "@fontsource/chiron-goround-tc": "^5.3.2",
+    "@fontsource/nunito": "^5.3.1",
+    "lucide-static": "^0.460.0"
+  }
+}
