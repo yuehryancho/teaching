@@ -10,7 +10,7 @@ assets/site.css     shared styles (tokens copied from the lab site)
 assets/week.js      highlights the next class in each schedule
 biot7035/           Plant Physiology and Stress Responses
 bfn5013/            Introduction of Protein Homeostasis
-bfn5007/            Biotechnology Core Techniques (DNA module)
+bfn5007/            Biotechnology Core Techniques (DNA lectures, all labs)
 plant-biology/      Plant Biology (115-2, new)
 organelle-biology/  Organelle Biology (115-2, new)
 plant-lipids/       Plant Lipids (115-2, new)
