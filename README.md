@@ -11,7 +11,12 @@ assets/week.js      highlights the next class in each schedule
 biot7035/           Plant Physiology and Stress Responses
 bfn5013/            Introduction of Protein Homeostasis
 bfn5007/            Biotechnology Core Techniques (DNA module)
+plant-biology/      Plant Biology (115-2, new)
+organelle-biology/  Organelle Biology (115-2, new)
+plant-lipids/       Plant Lipids (115-2, new)
 ```
+
+The 115-2 courses use name-based folders, so their URLs stay the same after course codes are assigned. When a code arrives, replace "Course code pending" in the course page header and in `index.html`.
 
 ## Adding lecture slides
 
