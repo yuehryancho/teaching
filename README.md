@@ -18,7 +18,7 @@ organelle-biology/  Organelle Biology (115-2, new)
 plant-lipids/       Plant Lipids (115-2, new)
 ```
 
-The 115-2 courses use name-based folders, so their URLs stay the same after course codes are assigned. When a code arrives, replace "Course code pending" in the course page header and in `index.html`.
+The 115-2 courses keep name-based folders (`plant-biology/` BFN5014, `organelle-biology/` BFN5015, `plant-lipids/` BFN5016), so their URLs did not change when the course codes were assigned.
 
 ## Adding lecture slides
 
