@@ -1,13 +1,16 @@
-/* Course pages share the lab site's tokens, type and components (yuehryancho.github.io/lab/) */
+/* Course pages share the lab site's tokens, type, components and section tones (yuehryancho.github.io/lab/) */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   color-scheme:light dark;
-  --g:#1D9E75;--gl:#E1F5EE;--gm:#0F6E56;--gd:#085041;
+  --g:#6E757C;--gl:#EEF0F2;--gm:#4F555B;--gd:#3A3F45;
   --tx:#1a1a1a;--mu:#555;--bg:#fff;--bg2:#f7f7f5;
   --bd:rgba(0,0,0,0.1);
   --serif:'Playfair Display',Georgia,serif;
   --sans:'IBM Plex Sans',system-ui,sans-serif
 }
+/* SECTION TONES, as on the lab site: teaching purple, research green, nav and footer grey */
+.tone-purple{--g:#7C5CC4;--gl:#EFEAF9;--gm:#5B3FA3;--gd:#3F2A78}
+.tone-green{--g:#1D9E75;--gl:#E1F5EE;--gm:#0F6E56;--gd:#085041}
 body{font-family:var(--sans);color:var(--tx);background:var(--bg)}
 .site{max-width:980px;margin:0 auto}
 a{color:var(--g)}
@@ -110,9 +113,10 @@ footer .footer-y{font-family:var(--serif);font-size:18px;color:var(--g);font-sty
     --bg:#0d1117;--bg2:#161b22;
     --tx:#e6edf3;--mu:#9aa3ad;
     --bd:rgba(255,255,255,0.14);
-    --gl:rgba(29,158,117,0.18);
-    --gm:#2DBE8C;--gd:#6ED5B5
+    --g:#A9AEB4;--gl:rgba(169,174,180,.16);--gm:#C3C7CC;--gd:#DDE0E3
   }
+  .tone-purple{--g:#A891E8;--gl:rgba(168,145,232,.16);--gm:#BBA8EE;--gd:#D3C6F5}
+  .tone-green{--g:#1D9E75;--gl:rgba(29,158,117,.18);--gm:#2DBE8C;--gd:#6ED5B5}
 }
 
 @media(max-width:640px){
