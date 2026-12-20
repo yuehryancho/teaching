@@ -151,3 +151,56 @@ footer::before{top:0}
 .tree-fig a{display:block;border-radius:12px}
 .tree-fig img{display:block;width:100%;height:auto;border-radius:12px;border:.5px solid var(--bd)}
 @media(max-width:760px){.tree-grid{grid-template-columns:1fr;gap:1.25rem}.tree-fig{max-width:420px}}
+
+/* AI IN THIS COURSE (BIOT7035): chat example, role timeline, scenario cards, disclosure table */
+.ai-lead{font-size:14.5px;line-height:1.8;max-width:660px;margin-top:.6rem}
+.ai-h{font-family:var(--serif);font-size:19px;margin:2.4rem 0 .2rem}
+.chat{margin:1.6rem 0 0;max-width:660px;display:flex;flex-direction:column;gap:.7rem}
+.chat figcaption{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu)}
+.msg{border-radius:14px;padding:.8rem 1rem;font-size:13.5px;line-height:1.65}
+.msg .who{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:500;color:var(--mu);margin-bottom:.25rem}
+.msg.you{align-self:flex-end;max-width:85%;background:var(--bg2);border:.5px solid var(--bd);border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;max-width:92%;background:var(--gl);border-bottom-left-radius:4px}
+.msg.ai .who{color:var(--gd)}
+.msg.ai p{margin:.45rem 0 0;font-size:13.5px}
+.qt{display:inline-block;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--bg);background:var(--g);border-radius:4px;padding:1px 6px;margin-right:.5rem;vertical-align:1px}
+.chat-end{align-self:flex-start;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gd)}
+.phases{list-style:none;padding:0;margin-top:.8rem;display:grid;gap:.55rem;max-width:760px}
+.phases li{display:grid;grid-template-columns:92px 150px 1fr;gap:1rem;align-items:center;font-size:13px;line-height:1.55}
+.phases .wks{font-family:var(--serif);font-weight:700;color:var(--g);white-space:nowrap}
+.phases .bar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--bd) 0 calc((var(--a) - 1) * 6.25%),var(--g) 0 calc(var(--b) * 6.25%),var(--bd) 0)}
+.phases .bar.off{background:linear-gradient(90deg,var(--bd) 0 calc((var(--a) - 1) * 6.25%),var(--mu) 0 calc(var(--b) * 6.25%),var(--bd) 0)}
+.phases .ph strong{font-weight:600}
+.lv{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;border-radius:999px;padding:2px 9px}
+.lv-open{--lc:#0F6E56;--lb:#E1F5EE}
+.lv-disc{--lc:#A84A14;--lb:#FCEBDD}
+.lv-no{--lc:#4F555B;--lb:#EEF0F2}
+.lv{color:var(--lc);background:var(--lb)}
+.sort{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.9rem}
+.sc{border:.5px solid var(--bd);border-radius:10px;background:var(--bg);padding:.75rem .9rem;font-size:13px;line-height:1.55}
+.sc summary{cursor:pointer;list-style:none;display:flex;gap:.6rem;align-items:flex-start}
+.sc summary::-webkit-details-marker{display:none}
+.sc summary::before{content:"?";flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--g);color:var(--g);font-size:11px;font-weight:600;display:grid;place-items:center;margin-top:1px}
+.sc[open] summary::before{content:"✓";background:var(--g);color:var(--bg)}
+.sc[open]{background:var(--bg2)}
+.sc .lv{margin:.5rem 0 0 1.85rem}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1.2rem}
+.lvl{border-radius:10px;padding:.9rem 1rem;background:var(--bg2);border-top:3px solid var(--lc)}
+.lvl p{font-size:12.5px;line-height:1.6;margin:.5rem 0 0;color:var(--mu)}
+.disclose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.9rem}
+.disclose>div{border:.5px solid var(--bd);border-radius:10px;padding:.9rem 1rem;font-size:13px;line-height:1.55;display:flex;flex-direction:column;gap:.3rem}
+.disclose .n{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--g);line-height:1}
+.disclose span:not(.n){color:var(--mu);font-size:12.5px}
+.disclose .graded{border:1.5px solid var(--g);background:var(--gl)}
+.disclose em{font-style:normal;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--gd);margin-top:auto;padding-top:.3rem}
+.credit{font-size:12px;color:var(--mu);font-style:italic;margin-top:1.8rem}
+@media (prefers-color-scheme: dark){
+  .lv-open{--lc:#6ED5B5;--lb:rgba(29,158,117,.2)}
+  .lv-disc{--lc:#F09A5E;--lb:rgba(229,123,50,.18)}
+  .lv-no{--lc:#C3C7CC;--lb:rgba(169,174,180,.16)}
+}
+@media(max-width:640px){
+  .phases li{grid-template-columns:1fr;gap:.3rem}
+  .phases .bar{max-width:220px}
+  .sort,.levels,.disclose{grid-template-columns:1fr}
+}
