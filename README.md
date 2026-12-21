@@ -20,10 +20,6 @@ plant-lipids/       Plant Lipids (115-2, new)
 
 The 115-2 courses keep name-based folders (`plant-biology/` BFN5014, `organelle-biology/` BFN5015, `plant-lipids/` BFN5016), so their URLs did not change when the course codes were assigned.
 
-## Adding lecture slides
+## Lecture slides
 
-1. Save the slides as PDF in the course's `slides/` folder, named by week, for example `biot7035/slides/W02_water-relations.pdf`.
-2. In that course's `index.html`, replace the `—` in the week's Slides cell with a link:
-   `<a href="slides/W02_water-relations.pdf">PDF</a>`
-
-GitHub rejects files over 100 MB, and a Pages site should stay under 1 GB in total, so compress large slide decks before adding them. Slides on this site are public: remove or credit third-party figures first.
+Lecture slides are not posted on this site. They go on NTU COOL; the course pages describe what each course covers instead.
