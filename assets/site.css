@@ -86,9 +86,6 @@ td{padding:.65rem .8rem;border-bottom:.5px solid var(--bd);color:var(--tx);line-
 tr:last-child td{border-bottom:none}
 td.wk{font-family:var(--serif);font-weight:700;color:var(--g);white-space:nowrap}
 td.dt{white-space:nowrap;color:var(--mu);font-variant-numeric:tabular-nums}
-td.slides{white-space:nowrap;color:var(--mu)}
-td.slides a{font-size:12px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--gl)}
-td.slides a:hover{border-bottom-color:var(--g)}
 tr.off td{color:var(--mu);font-style:italic}
 tr.now td{background:var(--gl)}
 tr.now td.wk::after{content:"This week";display:block;font-family:var(--sans);font-size:9.5px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--gd)}
